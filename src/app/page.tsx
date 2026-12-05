@@ -235,25 +235,21 @@ export default function HomePage() {
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      {/* Header */}
-      <header className="mb-6 flex flex-col gap-3 border-b border-slate-200 pb-5 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Email Blaster
-          </h1>
-          <p className="text-sm text-slate-600">
-            Kirim email massal terpersonalisasi dari Google Sheets atau CSV
-            melalui SMTP.
-          </p>
+      {/* Navbar */}
+      <nav className="mb-10 flex flex-wrap items-center justify-between gap-4">
+        <div className="rounded-full bg-white px-8 py-3 shadow-[0_10px_40px_rgba(30,58,123,0.08)]">
+          <span className="text-2xl font-extrabold tracking-tight text-brand">
+            bncc<span className="text-brand-dark">.blast</span>
+          </span>
         </div>
 
         {defaults && (
-          <div className="flex flex-wrap gap-2 text-xs">
+          <div className="flex flex-wrap gap-2 rounded-full bg-white px-4 py-2.5 text-xs shadow-[0_10px_40px_rgba(30,58,123,0.08)]">
             <span
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium ${
                 defaults.hasSmtpCredentials
-                  ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200"
-                  : "bg-amber-50 text-amber-700 ring-1 ring-amber-200"
+                  ? "bg-emerald-50 text-emerald-700"
+                  : "bg-amber-50 text-amber-700"
               }`}
             >
               SMTP:{" "}
@@ -264,8 +260,8 @@ export default function HomePage() {
             <span
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium ${
                 defaults.hasGoogleCredentials
-                  ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200"
-                  : "bg-slate-100 text-slate-600 ring-1 ring-slate-200"
+                  ? "bg-emerald-50 text-emerald-700"
+                  : "bg-slate-100 text-slate-600"
               }`}
             >
               Google Auth:{" "}
@@ -273,15 +269,48 @@ export default function HomePage() {
             </span>
           </div>
         )}
+      </nav>
+
+      {/* Hero */}
+      <header className="mb-10 flex flex-col items-center text-center">
+        <span className="mb-6 inline-flex items-center gap-2 rounded-full border-2 border-brand px-5 py-2 text-sm font-medium text-brand-dark">
+          ⚡ Blast in a secs!
+        </span>
+        <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-brand-dark drop-shadow-[0_6px_10px_rgba(30,58,123,0.2)] sm:text-6xl">
+          Reach Everyone
+          <br />
+          <span className="text-brand">Fast and Easy.</span>
+        </h1>
+        <p className="mt-4 max-w-xl text-sm text-slate-500">
+          Kirim email massal terpersonalisasi dari Google Sheets atau CSV
+          melalui SMTP.
+        </p>
+
+        <div className="pill-tabs mt-8">
+          <button
+            type="button"
+            onClick={() => setSourceType("sheets")}
+            className={`pill-tab ${sourceType === "sheets" ? "pill-tab-active" : ""}`}
+          >
+            Google Sheets
+          </button>
+          <button
+            type="button"
+            onClick={() => setSourceType("csv")}
+            className={`pill-tab ${sourceType === "csv" ? "pill-tab-active" : ""}`}
+          >
+            CSV Lokal
+          </button>
+        </div>
       </header>
 
       {errorMsg && (
-        <div className="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+        <div className="mb-5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
           <strong>Error:</strong> {errorMsg}
         </div>
       )}
       {infoMsg && (
-        <div className="mb-5 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+        <div className="mb-5 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
           {infoMsg}
         </div>
       )}
@@ -290,41 +319,15 @@ export default function HomePage() {
         {/* Left Column: Config & Template */}
         <section className="space-y-5 lg:col-span-6">
           {/* Data Source Card */}
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-            <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-base font-semibold text-slate-900">
-                1. Sumber Data Kontak
-              </h2>
-              <div className="inline-flex rounded-lg bg-slate-100 p-1 text-xs font-medium">
-                <button
-                  type="button"
-                  onClick={() => setSourceType("sheets")}
-                  className={`rounded-md px-3 py-1.5 transition ${
-                    sourceType === "sheets"
-                      ? "bg-white text-slate-900 shadow-xs"
-                      : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  Google Sheets
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSourceType("csv")}
-                  className={`rounded-md px-3 py-1.5 transition ${
-                    sourceType === "csv"
-                      ? "bg-white text-slate-900 shadow-xs"
-                      : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  CSV Lokal
-                </button>
-              </div>
-            </div>
+          <div className="card">
+            <h2 className="mb-4 text-lg font-bold text-brand-dark">
+              1. Sumber Data Kontak
+            </h2>
 
             {sourceType === "sheets" ? (
               <div className="space-y-3">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-slate-700">
+                  <label className="label">
                     Sheet ID
                   </label>
                   <input
@@ -332,12 +335,12 @@ export default function HomePage() {
                     value={sheetId}
                     onChange={(e) => setSheetId(e.target.value)}
                     placeholder="ID dari URL Google Sheet (atau isi di .env)"
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                    className="field"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="mb-1 block text-xs font-medium text-slate-700">
+                    <label className="label">
                       Worksheet / Tab
                     </label>
                     <input
@@ -345,11 +348,11 @@ export default function HomePage() {
                       value={worksheet}
                       onChange={(e) => setWorksheet(e.target.value)}
                       placeholder="Sheet1 (kosong = tab pertama)"
-                      className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                      className="field"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-medium text-slate-700">
+                    <label className="label">
                       Kolom Email
                     </label>
                     <input
@@ -357,7 +360,7 @@ export default function HomePage() {
                       value={emailColumn}
                       onChange={(e) => setEmailColumn(e.target.value)}
                       placeholder="email"
-                      className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                      className="field"
                     />
                   </div>
                 </div>
@@ -365,7 +368,7 @@ export default function HomePage() {
             ) : (
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center gap-2">
-                  <label className="cursor-pointer rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100">
+                  <label className="btn-outline cursor-pointer py-1.5! text-xs">
                     Upload File .csv
                     <input
                       type="file"
@@ -378,7 +381,7 @@ export default function HomePage() {
                     <button
                       type="button"
                       onClick={() => setCsvText(defaults.sampleCsv)}
-                      className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-medium text-blue-700 hover:bg-blue-100"
+                      className="btn-outline py-1.5! text-xs"
                     >
                       Pakai contoh_kontak.csv
                     </button>
@@ -389,7 +392,7 @@ export default function HomePage() {
                       type="text"
                       value={emailColumn}
                       onChange={(e) => setEmailColumn(e.target.value)}
-                      className="w-28 rounded-lg border border-slate-300 px-2.5 py-1 text-xs focus:border-blue-500 focus:outline-none"
+                      className="field w-28! py-1! text-xs"
                     />
                   </div>
                 </div>
@@ -398,19 +401,19 @@ export default function HomePage() {
                   value={csvText}
                   onChange={(e) => setCsvText(e.target.value)}
                   placeholder="email,name,company&#10;andi@contoh.com,Andi,PT Maju"
-                  className="w-full rounded-lg border border-slate-300 p-3 font-mono text-xs focus:border-blue-500 focus:outline-none"
+                  className="field font-mono text-xs"
                 />
               </div>
             )}
           </div>
 
           {/* Template & Subject Card */}
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+          <div className="card">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-base font-semibold text-slate-900">
+              <h2 className="text-lg font-bold text-brand-dark">
                 2. Subjek & Template HTML
               </h2>
-              <label className="cursor-pointer rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100">
+              <label className="btn-outline cursor-pointer py-1.5! text-xs">
                 Upload .html
                 <input
                   type="file"
@@ -423,7 +426,7 @@ export default function HomePage() {
 
             <div className="space-y-3">
               <div>
-                <label className="mb-1 block text-xs font-medium text-slate-700">
+                <label className="label">
                   Subject (mendukung variabel seperti {"{{ name }}"})
                 </label>
                 <input
@@ -431,12 +434,12 @@ export default function HomePage() {
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder="Halo {{ name }}, ada info penting!"
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                  className="field"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-medium text-slate-700">
+                <label className="label">
                   Isi HTML (Jinja2 / Nunjucks)
                 </label>
                 <textarea
@@ -444,20 +447,20 @@ export default function HomePage() {
                   value={templateHtml}
                   onChange={(e) => setTemplateHtml(e.target.value)}
                   placeholder="<h1>Halo {{ name }}</h1>"
-                  className="w-full rounded-lg border border-slate-300 p-3 font-mono text-xs leading-relaxed focus:border-blue-500 focus:outline-none"
+                  className="field font-mono text-xs leading-relaxed"
                 />
               </div>
             </div>
           </div>
 
           {/* Sending Options Card */}
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-            <h2 className="mb-3 text-base font-semibold text-slate-900">
+          <div className="card">
+            <h2 className="mb-3 text-lg font-bold text-brand-dark">
               3. Pengaturan Pengiriman
             </h2>
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <label className="mb-1 block text-xs font-medium text-slate-700">
+                <label className="label">
                   Workers
                 </label>
                 <input
@@ -466,11 +469,11 @@ export default function HomePage() {
                   max={50}
                   value={workers}
                   onChange={(e) => setWorkers(Number(e.target.value) || 1)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                  className="field"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-slate-700">
+                <label className="label">
                   Rate / detik (0 = maks)
                 </label>
                 <input
@@ -479,11 +482,11 @@ export default function HomePage() {
                   step="0.5"
                   value={rate}
                   onChange={(e) => setRate(Number(e.target.value) || 0)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                  className="field"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-slate-700">
+                <label className="label">
                   Limit (0 = semua)
                 </label>
                 <input
@@ -491,7 +494,7 @@ export default function HomePage() {
                   min={0}
                   value={limit}
                   onChange={(e) => setLimit(Number(e.target.value) || 0)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                  className="field"
                 />
               </div>
             </div>
@@ -501,7 +504,7 @@ export default function HomePage() {
                 type="checkbox"
                 checked={resend}
                 onChange={(e) => setResend(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300 text-blue-600"
+                className="h-4 w-4 rounded border-slate-300 text-brand accent-brand"
               />
               Kirim ulang juga baris yang sudah berstatus{" "}
               <code className="rounded bg-slate-100 px-1 py-0.5">SENT</code>{" "}
@@ -517,8 +520,8 @@ export default function HomePage() {
         {/* Right Column: Actions, Preview, Live Blast */}
         <section className="space-y-5 lg:col-span-6">
           {/* Action Bar */}
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-            <h2 className="mb-3 text-base font-semibold text-slate-900">
+          <div className="card">
+            <h2 className="mb-3 text-lg font-bold text-brand-dark">
               4. Cek & Eksekusi
             </h2>
 
@@ -527,7 +530,7 @@ export default function HomePage() {
                 type="button"
                 onClick={handlePreview}
                 disabled={loadingPreview || isRunning}
-                className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                className="btn-outline"
               >
                 {loadingPreview ? "Memvalidasi..." : "Preview / Dry Run"}
               </button>
@@ -537,7 +540,7 @@ export default function HomePage() {
                   type="button"
                   onClick={handleStartBlast}
                   disabled={loadingStart}
-                  className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+                  className="btn-primary"
                 >
                   {loadingStart ? "Memulai..." : "Mulai Blast"}
                 </button>
@@ -545,7 +548,7 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={handleCancelBlast}
-                  className="rounded-lg bg-red-600 px-5 py-2 text-sm font-semibold text-white hover:bg-red-700"
+                  className="rounded-xl bg-red-600 px-6 py-2.5 text-sm font-semibold shadow-lg shadow-red-600/25 text-white hover:bg-red-700"
                 >
                   Stop / Batalkan
                 </button>
@@ -559,13 +562,13 @@ export default function HomePage() {
                 value={testTo}
                 onChange={(e) => setTestTo(e.target.value)}
                 placeholder="emailkamu@domain.com (untuk Test Send 1 email)"
-                className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                className="field flex-1"
               />
               <button
                 type="button"
                 onClick={handleTestSend}
                 disabled={loadingTest || isRunning || !testTo.trim()}
-                className="rounded-lg bg-slate-800 px-4 py-2 text-sm font-medium text-white hover:bg-slate-900 disabled:opacity-50"
+                className="btn-primary"
               >
                 {loadingTest ? "Mengirim..." : "Test Send"}
               </button>
@@ -574,16 +577,16 @@ export default function HomePage() {
 
           {/* Live Job Progress */}
           {job && (
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+            <div className="card">
               <div className="mb-3 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <h3 className="text-base font-semibold text-slate-900">
+                  <h3 className="text-lg font-bold text-brand-dark">
                     Progres Blast
                   </h3>
                   <span
                     className={`rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase ${
                       job.status === "running"
-                        ? "bg-blue-100 text-blue-700"
+                        ? "bg-brand/10 text-brand"
                         : job.status === "completed"
                           ? "bg-emerald-100 text-emerald-700"
                           : job.status === "cancelled"
@@ -612,7 +615,7 @@ export default function HomePage() {
                       ? "bg-red-500"
                       : job.status === "cancelled"
                         ? "bg-amber-500"
-                        : "bg-blue-600"
+                        : "bg-brand"
                   }`}
                   style={{ width: `${progressPct}%` }}
                 />
@@ -682,8 +685,8 @@ export default function HomePage() {
 
           {/* Dry Run / Preview Card */}
           {previewData && (
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-              <h3 className="mb-3 text-base font-semibold text-slate-900">
+            <div className="card">
+              <h3 className="mb-3 text-lg font-bold text-brand-dark">
                 Hasil Validasi & Preview
               </h3>
 
@@ -694,9 +697,9 @@ export default function HomePage() {
                     {previewData.selection.totalRows}
                   </div>
                 </div>
-                <div className="rounded-lg bg-blue-50 p-2.5">
-                  <div className="text-blue-700">Akan Dikirim</div>
-                  <div className="text-lg font-bold text-blue-900">
+                <div className="rounded-lg bg-brand/5 p-2.5">
+                  <div className="text-brand">Akan Dikirim</div>
+                  <div className="text-lg font-bold text-brand-dark">
                     {previewData.selection.eligibleCount}
                   </div>
                 </div>
